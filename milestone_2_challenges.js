@@ -137,3 +137,102 @@ function findAverage(numbers){
     return total / numbers.length
 }
 console.log(average([2, 4, 6, 8]))
+
+
+// 11: Linear Search
+function linearSearch(arr, value) {
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === value) {
+      return i;
+    }
+  }
+  return -1;
+}
+console.log(linearSearch(["banana", "mango", "orange"], "orange"));
+
+
+
+// 12:Reverse Linear Search
+function reverseLinearSearch(arr, value) {
+  for (let i = arr.length - 1; i >= 0; i++) {
+    if (arr[i] === value) {
+      return i;
+    }
+  }
+  return -1;
+}
+console.log(reverseLinearSearch(["banana", "apple", "tomato"], "tomato"));
+
+
+
+// 13:Linear Search All Indices
+function linearSearchAll(arr, value) {
+  result = [];
+
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === value) {
+      result.push(i);
+    }
+  }
+  return result;
+}
+console.log(linearSearchAll([1, 2, 3, 4], 7));
+
+
+
+// 14:Count Occurrences
+function countOccurrences(arr) {
+  let count = {};
+
+  for (let i = 0; i < arr.length; i++) {
+    if (count[arr[i]]) {
+      count[arr[i]] += 1;
+    } else {
+      count[arr[i]] = 1;
+    }
+  }
+  return count;
+}
+console.log(countOccurrences(["string", "banana", "banana"]));
+
+// 15:Remove Duplicates
+function removeDuplicates(arr) {
+  let result = [];
+
+  for (let i = 0; i < arr.length; i++) {
+    let num = arr[i];
+
+    if (!result.includes(num)) {
+      result.push(num);
+    }
+  }
+  return result;
+}
+console.log(removeDuplicates([1, 2, 3, 1, 2, 3]));
+
+// 16:Most Frequent
+function mostFrequent(arr){
+  let count ={};
+ 
+  for(let i=0; i<arr.length; i++){
+    let num =arr[i];
+
+    if (count[num] ){
+      count[num]+=1;
+    }
+    else {
+      count[num]=1;
+    }
+  }
+let maxiCount=0;
+let frequentValue= null;
+
+for(let key in count){
+  if(count[key] > maxiCount){
+    maxiCount = count[key];
+    frequentValue = key;
+  }
+}
+return frequentValue;
+}
+console.log(mostFrequent(["chosen","rised","doe","rised"]));
